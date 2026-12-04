@@ -16,7 +16,7 @@ import time
 import powman
 import secrets
 
-import tesserae_config
+import tesserae_settings
 import tesserae_net as net
 import tesserae_pack as pack
 from tesserae_app import App
@@ -79,7 +79,7 @@ class Board:
     config_file = "tesserae_config.py"
 
     def __init__(self):
-        self.cfg, self.config_problems = tesserae_config.load(CONFIG_PATH, fallback=secrets)
+        self.cfg, self.config_problems = tesserae_settings.load(CONFIG_PATH, fallback=secrets)
         self.server_url = self.cfg["SERVER_URL"]
         self.name = self.cfg["NAME"]
         # Buttons the config leaves on, as (pin, action name, key).

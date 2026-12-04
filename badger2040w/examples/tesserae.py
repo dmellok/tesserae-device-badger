@@ -11,7 +11,7 @@ import time
 
 import badger2040
 
-import tesserae_config
+import tesserae_settings
 import tesserae_net as net
 import tesserae_pack as pack
 from tesserae_app import App
@@ -51,7 +51,7 @@ class Board:
     config_file = "tesserae_config.py"
 
     def __init__(self):
-        self.cfg, self.config_problems = tesserae_config.load(CONFIG_PATH, fallback=wifi_cfg)
+        self.cfg, self.config_problems = tesserae_settings.load(CONFIG_PATH, fallback=wifi_cfg)
         self.server_url = self.cfg["SERVER_URL"]
         self.name = self.cfg["NAME"]
         self.buttons = [(PINS[k], action, k) for k, action in self.cfg["BUTTONS"].items()
