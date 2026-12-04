@@ -1,4 +1,8 @@
 # Settings for the badge app, with defaults.
+# This module is tesserae_settings, not tesserae_config, on purpose: the
+# settings file on the badge is /tesserae_config.py, and MicroPython looks
+# in / before /lib, so a module of the same name was never the one imported
+# ("'module' object has no attribute 'load'").
 #
 # Override any of them in a `tesserae_config.py` beside the badge's own
 # settings file (secrets.py on Badger 2350, WIFI_CONFIG.py on Badger 2040 W).

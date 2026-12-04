@@ -1,4 +1,4 @@
-"""tesserae_config: defaults, overrides, validation and the example file."""
+"""tesserae_settings: defaults, overrides, validation and the example file."""
 
 import sys
 import types
@@ -7,7 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-import tesserae_config as tc  # noqa: E402
+import tesserae_settings as tc  # noqa: E402
 
 
 def test_missing_file_gives_defaults_and_secrets_fallback(tmp_path):

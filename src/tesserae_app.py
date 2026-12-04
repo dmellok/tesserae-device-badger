@@ -6,7 +6,7 @@
 #   kind, id_prefix, panel_w, panel_h (dashboard), native_w, native_h,
 #   rotation (framebuffer the .bin is packed for), gamut, state_path,
 #   server_url, name, config_file
-#   cfg                         settings dict (tesserae_config.load), optional
+#   cfg                         settings dict (tesserae_settings.load), optional
 #   config_problems             list of ignored settings, optional
 #   frame_bytes                 size of the .bin frame
 #   wake_button()               -> (name, key) | None, the button that woke us
@@ -22,7 +22,7 @@ import time
 import gc
 
 import tesserae_core as core
-import tesserae_config
+import tesserae_settings
 
 DEFAULT_SLEEP_S = 900
 PAIR_AWAKE_S = 600         # stay awake ~10 minutes waiting for the Register click
@@ -49,7 +49,7 @@ class App:
         self.client = None
         self.showing_frame = bool(self.state.get("etag"))
         cfg = getattr(board, "cfg", None)
-        self.cfg = cfg if cfg else tesserae_config.validate({})[0]
+        self.cfg = cfg if cfg else tesserae_settings.validate({})[0]
         self.config_problems = list(getattr(board, "config_problems", None) or [])
 
     def _client(self):
